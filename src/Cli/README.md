@@ -42,3 +42,50 @@ dotnet run --project src/Cli
 - Редактор: Visual Studio Code
 - Мова програмування: C#
 - Система контролю версій: Git
+
+## Лабораторна робота №2
+
+### Структура solution
+
+- src/Core — бібліотека спільної логіки.
+- src/Cli — консольний застосунок.
+
+Cli використовує Core через ProjectReference.
+Core не залежить від Cli.
+
+### Планована структура Core
+
+- Core/Dto — типи передачі даних.
+- Core/Domain — доменні сутності.
+- Core/Storage — реалізації сховищ.
+
+### Публікація
+
+Self-contained:
+
+```
+dotnet publish src/Cli -c Release -r win-x64 --self-contained true -o src/Cli/bin/publish/self-contained
+```
+
+Framework-dependent:
+
+```
+dotnet publish src/Cli -c Release -r win-x64 --self-contained false -o src/Cli/bin/publish/framework-dependent
+```
+
+### Порівняння режимів публікації
+
+| RID     | Режим               | Розмір     | Потрібен Runtime |
+| ------- | ------------------- | ---------- | ---------------- |
+| win-x64 | self-contained      | \_\_\_ MiB | Ні               |
+| win-x64 | framework-dependent | \_\_\_ MiB | Так (.NET 10)    |
+
+Self-contained містить середовище виконання .NET,
+тому займає більше місця, але не потребує його
+окремого встановлення.
+
+Framework-dependent містить код застосунку та його
+залежності, але потребує встановленого .NET Runtime.
+
+Multi-targeting не використовувався, оскільки цей
+етап є опційним. Цільова платформа — net10.0.
